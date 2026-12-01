@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brooke Dowrey Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal page for hiring managers: warm, polished, quietly feminine
+   IDEA a printed lookbook of her analysis: portrait plate, then each project as a spread
+   PICTURE her portrait in an arched frame on a blush field, a finding card pinned to it
+   COLOUR white-blush ground, blush field, berry accent, sage support; plum night
+   TYPE Georgia display + Calibri text (Carlito where Calibri is missing)
+   LAYOUT laptop: name and intro beside the arch; phone: name, arch, buttons */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf9,#1b1216);
+--ink:light-dark(#2a1d22,#f6ebee);
+--mut:light-dark(#6c5960,#bfaab2);
+--field:light-dark(#f4e1e2,#2b1b22);
+--field2:light-dark(#fbf0f0,#22161b);
+--card:light-dark(#ffffff,#24171d);
+--line:light-dark(#ecd8da,#3e2b33);
+--acc:light-dark(#8c2f55,#f2a6c0);
+--accs:light-dark(#f7e3ea,#3a2230);
+--sage:light-dark(#5f7d63,#a9c2a9);
+--sages:light-dark(#e6efe4,#223026)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.6 Calibri,Carlito,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.01em;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.mark{font-family:Georgia,"Times New Roman",serif;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.mark span{width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--bg);display:grid;place-items:center;font-size:15px;font-weight:600}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;padding:10px 14px;border-radius:999px;font-size:15px;color:var(--mut)}
+.links a:hover,.links a:focus-visible{background:var(--field);color:var(--ink)}
+.hero{background:linear-gradient(180deg,var(--field2),var(--bg))}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border-radius:999px;background:var(--sages);color:var(--sage);font-size:15px;font-weight:500}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 4px color-mix(in srgb,var(--sage) 25%,transparent)}
+.hero h1{font-size:clamp(48px,7.4vw,92px);margin:22px 0 18px;font-weight:400}
+.lede{font-size:clamp(18px,1.8vw,21px);max-width:34em}
+.creds{margin-top:14px;color:var(--mut);max-width:36em}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:700;border:1.5px solid var(--acc);transition:transform .2s}
+.btn.solid{background:var(--acc);color:var(--bg)}
+.btn.ghost{color:var(--acc)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.links a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.plate{position:relative;justify-self:center;width:min(100%,430px);padding:16px 16px 0}
+.plate::before{content:"";position:absolute;inset:0 0 40px;border-radius:220px 220px 26px 26px;background:var(--field);transform:translate(18px,18px)}
+.arch{position:relative;border-radius:200px 200px 22px 22px;overflow:hidden;aspect-ratio:4/5;border:6px solid var(--card);box-shadow:0 18px 40px -24px rgba(60,20,35,.45)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.head h2{font-size:clamp(34px,4.4vw,50px)}
+.head p{color:var(--mut);max-width:30em}
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px)}
+.about .copy p+p{margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;max-width:38em}
+.chip{padding:7px 14px;border-radius:999px;background:var(--accs);color:var(--acc);font-size:15px;font-weight:500}
+.path{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.path li{position:relative;padding:0 0 26px 26px}
+.path li:last-child{padding-bottom:0}
+.path li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.path .when{font-size:15px;color:var(--mut)}
+.path h3{font-size:21px;margin:2px 0 4px}
+.path p{font-size:15.5px;color:var(--mut)}
+.work{background:var(--field2);border-block:1px solid var(--line)}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,52px);background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,36px);align-items:start}
+.shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.shot img{width:100%;height:auto}
+.feat .shot{position:sticky;top:90px}
+.kicker{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;color:var(--mut);margin-bottom:12px}
+.kicker b{color:var(--acc);font-weight:600}
+.feat h3{font-size:clamp(28px,3.2vw,40px)}
+.q{margin-top:14px;font-size:17.5px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:24px 0}
+.num{background:var(--field2);border-radius:16px;padding:14px 16px}
+.num .v{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,3vw,36px);line-height:1;color:var(--acc);white-space:nowrap}
+.num .l{font-size:15px;color:var(--mut);margin-top:6px;line-height:1.4}
+.body p+p{margin-top:12px}
+.body h4{font-size:15px;margin:20px 0 6px;font-weight:600}
+.body ul{margin:0;padding-left:20px}
+.body li+li{margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.tag{font-size:14.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;display:flex;flex-direction:column}
+.card .shot{aspect-ratio:5/4;display:grid;place-items:center}
+.card .shot img{width:100%;height:100%;object-fit:contain;object-position:center;padding:6px}
+.card .in{padding:18px 6px 6px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:23px}
+.card .kicker{margin:0 0 8px}
+.card p.d{margin-top:10px;font-size:15.5px;color:var(--mut)}
+.card .nums{margin:16px 0 0;gap:8px}
+.card .num{padding:11px 12px}
+.card .num .v{font-size:24px}
+.card .num .l{font-size:14px}
+.card .tags{margin-top:auto;padding-top:18px}
+.vbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:16px;padding:0 20px;border-radius:999px;background:var(--acc);color:var(--bg);text-decoration:none;font-weight:700;align-self:flex-start}
+.vbtn:hover{filter:brightness(1.08)}
+.vbtn:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+a.shot{display:block;transition:transform .2s}
+a.shot:hover{transform:translateY(-3px)}
+.status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.st{border-top:2px solid var(--acc);padding-top:14px}
+.st .k{font-size:15px;color:var(--mut)}
+.st .v{font-family:Georgia,"Times New Roman",serif;font-size:22px;margin-top:4px;line-height:1.25}
+.contact{background:var(--field)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.contact h2{font-size:clamp(36px,5vw,58px)}
+.contact p{margin-top:14px;font-size:18px;max-width:30em}
+.contact .btns{margin-top:26px}
+.clist{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:22px}
+.clist li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;align-items:baseline;padding:16px 20px;border-top:1px solid var(--line);font-size:16.5px}
+.clist li:first-child{border-top:0}
+.clist .k{font-size:15px;color:var(--mut)}
+.clist a{color:var(--acc);text-decoration:none;font-weight:500;overflow-wrap:anywhere}
+.clist a:hover,.clist a:focus-visible{text-decoration:underline}
+footer{padding:26px max(5vw,16px);font-size:15px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:980px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3 .card:last-child{grid-column:1/-1}.grid3 .card:last-child .shot{aspect-ratio:16/9}}
+@media(max-width:860px){.feat{grid-template-columns:minmax(0,1fr)}.feat .shot{position:static}.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.hgrid{grid-template-columns:minmax(0,1fr)}.plate{grid-row:2;width:min(100%,360px)}.hcopy{display:contents}.hcopy .top{grid-row:1}.hcopy .bot{grid-row:3}.cgrid{grid-template-columns:minmax(0,1fr)}.status{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}.grid3 .card:last-child .shot{aspect-ratio:5/4}.links a{padding:10px 10px}.nums{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,a.shot{transition:none}.arch{animation:none!important}}
+@media(prefers-reduced-motion:no-preference){.arch{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top"><span>BD</span>Brooke Dowrey</a>
+    <div class="links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap hgrid">
+    <div class="hcopy">
+      <div class="top">
+        <span class="pill"><i></i>Open to entry-level roles from July 2027</span>
+        <h1>Brooke Dowrey</h1>
+        <p class="lede">Healthcare analytics, with a focus on the patient experience. I turn survey and operations data into clear findings that care teams can act on.</p>
+      </div>
+      <div class="bot">
+        <p class="creds">M.S. Business Analytics student at Providence College. B.S. Allied Health Sciences with a Statistics minor from the University of Connecticut.</p>
+        <div class="btns">
+          <a class="btn solid" href="#work">View my work</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </div>
+        <div class="chips" aria-label="Skills"><span class="chip">Tableau</span><span class="chip">Power BI</span><span class="chip">R</span><span class="chip">Python</span><span class="chip">Power Query</span><span class="chip">Excel</span><span class="chip">Regression</span><span class="chip">Classification</span><span class="chip">Data storytelling</span></div>
+      </div>
+    </div>
+    <div class="plate">
+      <div class="arch"><img src="brooke.jpg" alt="Portrait of Brooke Dowrey"></div>
+    </div>
+  </div>
+</header>
+
+<section class="work band" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>Selected work</h2>
+      <p>Coursework projects from Providence College and UConn, built in Tableau and R.</p>
+    </div>
+
+    <article class="feat">
+      <a class="shot" href="https://public.tableau.com/app/profile/brooke.dowrey/viz/RIHospitalAnalysis/Dashboard1" target="_blank" rel="noopener"><img src="hcahps.png" alt="Tableau poster titled Good Care, but Sleepless Nights, comparing Rhode Island hospitals with the U.S. on patient survey scores"></a>
+      <div class="body">
+        <div class="kicker"><b>Healthcare</b><span>Tableau digital poster</span><span>Individual project, Fall 2026</span></div>
+        <h3>Good Care, but Sleepless Nights</h3>
+        <p class="q">How does the patient experience in Rhode Island hospitals compare with the rest of the country?</p>
+        <div class="nums">
+          <div class="num"><div class="v">−7.2 pts</div><div class="l">RI's gap with the U.S. on "always quiet at night", its largest</div></div>
+          <div class="num"><div class="v">8 of 11</div><div class="l">RI hospitals fall below the national quiet-at-night average</div></div>
+          <div class="num"><div class="v">+14.5 pts</div><div class="l">Quiet-at-night gap between 4–5 star and 1–2 star hospitals</div></div>
+          <div class="num"><div class="v">70%</div><div class="l">RI "definitely recommend" score, level with the U.S.</div></div>
+        </div>
+        <p>Using the CMS HCAHPS patient survey (October 2024 to September 2025), I found that Rhode Island hospitals keep pace with the nation on communication, cleanliness and medicine explanations, but rank 47th of 52 on quiet nights. Quiet is also the measure that most separates the country's best-rated hospitals from its lowest-rated ones.</p>
+        <h4>Recommendation</h4>
+        <p>Raise "always quiet" from 50% to the U.S. average of 57% by setting quiet hours (11pm to 7am), monitoring hallway noise at night and offering earplugs at check-in.</p>
+        <div class="tags"><span class="tag">Tableau</span><span class="tag">LOD calculations</span><span class="tag">Hex map</span><span class="tag">Dumbbell chart</span><span class="tag">CMS HCAHPS</span></div>
+        <a class="vbtn" href="https://public.tableau.com/app/profile/brooke.dowrey/viz/RIHospitalAnalysis/Dashboard1" target="_blank" rel="noopener">View interactive dashboard<span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+
+    <div class="grid3">
+      <article class="card">
+        <div class="shot fit"><img src="fraud-models.png" alt="Boxplots comparing the test loss of five fraud models over 200 train-test splits; the ensemble has the lowest median loss"></div>
+        <div class="in">
+          <div class="kicker"><b>Classification in R</b><span>Individual, Fall 2025</span></div>
+          <h3>Catching self-checkout fraud without accusing honest shoppers</h3>
+          <p class="d">Built logistic regression and random forest models on 1,879 self-scan transactions. I wrote a cost function that penalizes a false accusation five times more than a missed fraud, then compared models across 200 stratified train-test splits. A logistic ensemble beat the random forest.</p>
+          <div class="nums">
+            <div class="num"><div class="v">99.5%</div><div class="l">Accuracy, vs 94.5% baseline</div></div>
+            <div class="num"><div class="v">0.17%</div><div class="l">False positive rate</div></div>
+          </div>
+          <div class="tags"><span class="tag">R</span><span class="tag">Logistic regression</span><span class="tag">Random forest</span><span class="tag">Cost-sensitive loss</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://public.tableau.com/app/profile/brooke.dowrey/viz/DashboardRecreationMCUAnalysis/Dashboard1" target="_blank" rel="noopener"><img src="marvel.png" alt="Tableau dashboard titled The One Spider-Man Hit Masked Marvel's Post-2019 Box Office Decline"></a>
+        <div class="in">
+          <div class="kicker"><b>Makeover Monday</b><span>Fall 2026</span></div>
+          <h3>The one Spider-Man hit that masked Marvel's decline</h3>
+          <p class="d">An interactive redesign of 30 MCU films' box office returns, with a breakeven slider (industry standard 2.5x budget) and franchise highlighting.</p>
+          <div class="nums">
+            <div class="num"><div class="v">9.6x</div><div class="l">Budget recovered by No Way Home, best of all 30</div></div>
+            <div class="num"><div class="v">5 of 7</div><div class="l">2021–22 films below every 2016–19 film</div></div>
+          </div>
+          <div class="tags"><span class="tag">Tableau</span><span class="tag">Parameters</span><span class="tag">Dashboard actions</span></div>
+        <a class="vbtn" href="https://public.tableau.com/app/profile/brooke.dowrey/viz/DashboardRecreationMCUAnalysis/Dashboard1" target="_blank" rel="noopener">View interactive dashboard<span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="shot" href="https://public.tableau.com/app/profile/brooke.dowrey/viz/DashboardRecreationMigrationDestinations/Dashboard1" target="_blank" rel="noopener"><img src="opportunity.png" alt="Tableau dashboard ranking the top 16 destinations in the Henley and Partners 2025 Opportunity Index, led by Switzerland"></a>
+        <div class="in">
+          <div class="kicker"><b>Makeover Monday</b><span>Fall 2026</span></div>
+          <h3>Switzerland leads, but the rest depends on what you value</h3>
+          <p class="d">A redesign of the Henley &amp; Partners 2025 Opportunity Index. A ranking, map and category comparison show how the top 16 of 46 destinations shift across six categories, filterable by region.</p>
+          <div class="tags"><span class="tag">Tableau</span><span class="tag">Maps</span><span class="tag">Filters</span></div>
+        <a class="vbtn" href="https://public.tableau.com/app/profile/brooke.dowrey/viz/DashboardRecreationMigrationDestinations/Dashboard1" target="_blank" rel="noopener">View interactive dashboard<span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div class="copy">
+      <h2 style="font-size:clamp(34px,4.4vw,50px);margin-bottom:22px">Health sciences roots, analytics toolkit</h2>
+      <p>I studied Allied Health Sciences at UConn with a minor in Statistics and graduated summa cum laude in May 2026. That mix of clinical context and quantitative training is why I'm drawn to healthcare analytics, and especially to patient satisfaction: survey data is one of the clearest ways to hear what patients experience.</p>
+      <p>Now I'm completing an M.S. in Business Analytics at Providence College while working as a graduate assistant in the Office of Academic Affairs. I want to use data to help the people and communities around me.</p>
+    </div>
+    <ol class="path">
+      <li><div class="when">2026 to 2027</div><h3>Providence College</h3><p>M.S. Business Analytics and graduate assistant, Office of Academic Affairs. Comparing academic program catalogs across years.</p></li>
+      <li><div class="when">May 2026</div><h3>University of Connecticut</h3><p>B.S. Allied Health Sciences, Statistics minor. Summa cum laude, 4.0 GPA.</p></li>
+      <li><div class="when">Internship</div><h3>General Dynamics Electric Boat</h3><p>Updated and revamped a metrics project using Power Query, and built a reusable template for future reporting.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap status">
+    <div class="st"><div class="k">Learning</div><div class="v">Python for Analytics</div></div>
+    <div class="st"><div class="k">Next up</div><div class="v">Tableau Desktop Foundations certification</div></div>
+    <div class="st"><div class="k">Looking for</div><div class="v">Healthcare analytics roles in the Providence, Hartford and Boston areas</div></div>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <div class="wrap cgrid">
+    <div>
+      <h2>Let's talk</h2>
+      <p>I'm looking for entry-level healthcare analytics roles starting in July 2027, in the Providence, Hartford and Boston areas. I'm open to relocation.</p>
+      <div class="btns"><a class="btn solid" href="mailto:brookedowrey@gmail.com">Email me</a><a class="btn ghost" href="https://www.linkedin.com/in/brookedowrey14" target="_blank" rel="noopener">LinkedIn</a></div>
+    </div>
+    <ul class="clist">
+      <li><span class="k">Email</span><a href="mailto:brookedowrey@gmail.com">brookedowrey@gmail.com</a></li>
+      <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/brookedowrey14" target="_blank" rel="noopener">linkedin.com/in/brookedowrey14</a></li>
+      <li><span class="k">Location</span><span>Providence, Hartford and Boston areas, open to relocation</span></li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Brooke Dowrey</span><span>Providence, Hartford and Boston areas</span></div></footer>
+
+</body>
+</html>
